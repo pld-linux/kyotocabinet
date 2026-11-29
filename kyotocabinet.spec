@@ -1,6 +1,6 @@
 #
 # Conditional build:
-%bcond_without	static_libs	# don't build static libraries
+%bcond_without	static_libs	# static library
 #
 Summary:	Straightforward implementation of DBM
 Summary(pl.UTF-8):	Bezpośrednia implementacja DBM
@@ -16,9 +16,10 @@ URL:		https://dbmx.net/kyotocabinet/
 BuildRequires:	autoconf
 BuildRequires:	libstdc++-devel
 BuildRequires:	lzo-devel >= 2
+BuildRequires:	rpm-build >= 4.6
 BuildRequires:	xz-devel
 BuildRequires:	zlib-devel
-Requires:	%{name}-libs = %{version}-%{release}
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -54,9 +55,9 @@ Biblioteka współdzielona Kyoto Cabinet.
 Summary:	Header files for kyotocabinet library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki kyotocabinet
 Group:		Development/Libraries
-Requires:	%{name}-libs = %{version}-%{release}
-Requires:	libstdc++-devel
-Requires:	zlib-devel
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
+Requires:	libstdc++-devel%{?_isa}
+Requires:	zlib-devel%{?_isa}
 
 %description devel
 Header files for kyotocabinet library.
@@ -68,7 +69,7 @@ Pliki nagłówkowe biblioteki kyotocabinet.
 Summary:	Static kyotocabinet library
 Summary(pl.UTF-8):	Statyczna biblioteka kyotocabinet
 Group:		Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 
 %description static
 Static kyotocabinet library.
@@ -80,6 +81,7 @@ Statyczna biblioteka kyotocabinet.
 Summary:	Kyoto Cabinet documentation
 Summary(pl.UTF-8):	Dokumentacja biblioteki Kyoto Cabinet
 Group:		Documentation
+BuildArch:	noarch
 
 %description doc
 Kyoto Cabinet documentation.
@@ -134,12 +136,12 @@ rm -rf $RPM_BUILD_ROOT
 
 %files libs
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libkyotocabinet.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libkyotocabinet.so.16
+%{_libdir}/libkyotocabinet.so.*.*.*
+%ghost %{_libdir}/libkyotocabinet.so.16
 
 %files devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libkyotocabinet.so
+%{_libdir}/libkyotocabinet.so
 %{_includedir}/kc*.h
 %{_pkgconfigdir}/kyotocabinet.pc
 %{_datadir}/idl/kyotocabinet
